@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Custom API | NovaAPI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'] 
+                    },
+                    colors: { brand: { 50: '#f5f7ff', 500: '#3b66f7', 600: '#355cde' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dark body { background: #0b0f1a; color: #f1f5f9; }
+        .dark .bg-white { background-color: #161b2b !important; }
+        .dark .text-slate-900 { color: #f8fafc !important; }
+        .dark .border-slate-100 { border-color: rgba(255,255,255,0.05) !important; }
+        .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); }
+        .dark .glass { background: rgba(15, 23, 42, 0.8) !important; }
+        .editor-container { position: relative; border-radius: 24px; overflow: hidden; }
+        .editor-container::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; }
+        .step-num { width: 24px; height: 24px; border-radius: 8px; background: #3b66f7; color: white; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        #mobile-menu.active {
+            max-height: 400px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#fafbff] text-slate-800 antialiased overflow-x-hidden selection:bg-brand-500 selection:text-white transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-brand-500 rounded-2xl flex items-center justify-center text-white text-xl font-black shadow-lg shadow-brand-500/20 transition-transform group-hover:rotate-12">
+                        <i class="fas fa-database text-xs"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter text-slate-900">Nova<span class="text-brand-500">API</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-8 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
+                    <a href="/documentation" class="hover:text-brand-500 transition-colors">Documentation</a>
+                    <a href="/create" class="text-brand-500 transition-colors">Create API</a>
+                    <a href="/about" class="hover:text-brand-500 transition-colors">About Us</a>
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-50 text-slate-500 flex items-center justify-center hover:bg-brand-50 hover:text-brand-500 transition-all">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-4 md:hidden">
+                    <button id="theme-toggle-mobile" class="w-10 h-10 rounded-xl bg-slate-50 text-slate-500 flex items-center justify-center">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-500 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-100 animate__animated animate__fadeInDown animate__faster">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="/documentation" class="block px-4 py-4 text-xs font-black uppercase tracking-widest text-slate-600 hover:bg-brand-50 hover:text-brand-500 rounded-2xl transition-all">Documentation</a>
+                <a href="/create" class="block px-4 py-4 text-xs font-black uppercase tracking-widest text-slate-600 hover:bg-brand-50 hover:text-brand-500 rounded-2xl transition-all">Create API</a>
+                <a href="/about" class="block px-4 py-4 text-xs font-black uppercase tracking-widest text-slate-600 hover:bg-brand-50 hover:text-brand-500 rounded-2xl transition-all">About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            
+            <!-- Left Side: Form -->
+            <div class="lg:col-span-8 animate__animated animate__fadeIn">
+                <div class="bg-white dark:bg-slate-900/50 p-8 md:p-12 rounded-[40px] shadow-3xl border border-slate-100 dark:border-slate-800 backdrop-blur-sm">
+                    <div class="space-y-12">
+                        <!-- Step 1 -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="step-num shadow-lg shadow-brand-500/30">1</div>
+                                <h3 class="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-300">Define Endpoint Name</h3>
+                            </div>
+                            <div class="relative group">
+                                <span class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-sm group-focus-within:text-brand-500 transition-colors">/api/custom/</span>
+                                <input type="text" id="slug" placeholder="e.g. ecommerce-mock" class="w-full bg-slate-50 dark:bg-slate-950/50 border border-slate-100 dark:border-slate-800 rounded-2xl py-5 pl-32 pr-6 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition-all font-mono text-sm dark:text-emerald-400 font-bold">
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="step-num shadow-lg shadow-brand-500/30">2</div>
+                                <h3 class="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-slate-300">Configure JSON Payload</h3>
+                            </div>
+                            <div class="editor-container bg-[#0b0f1a] shadow-2xl">
+                                <div class="flex items-center justify-between px-6 py-4 bg-slate-900/50 border-b border-white/5">
+                                    <div class="flex gap-1.5">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-rose-500/50"></div>
+                                        <div class="w-2.5 h-2.5 rounded-full bg-amber-500/50"></div>
+                                        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/50"></div>
+                                    </div>
+                                    <span id="json-status" class="text-[9px] font-black uppercase tracking-widest text-amber-500">Validating...</span>
+                                </div>
+                                <textarea id="json-data" rows="14" class="w-full bg-transparent text-emerald-400/90 p-8 font-mono text-sm focus:outline-none leading-relaxed resize-none scrollbar-hide" placeholder='{
+  "status": "success",
+  "data": [
+    { "id": 1, "name": "Premium User", "tier": "gold" }
+  ]
+}'></textarea>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="loadTemplate('users')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-500/20 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 transition-all border border-transparent hover:border-brand-200">User Template</button>
+                                <button onclick="loadTemplate('products')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-500/20 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 transition-all border border-transparent hover:border-brand-200">Catalog Template</button>
+                                <button onclick="loadTemplate('error')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 transition-all border border-transparent hover:border-rose-200">Error Payload</button>
+                            </div>
+                        </div>
+
+                        <button id="deploy-btn" class="w-full bg-brand-500 text-white py-6 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-brand-600 transition-all shadow-[0_20px_60px_rgba(59,102,247,0.4)] active:scale-[0.98]">
+                            Deploy Production Endpoint
+                        </button>
+                        
+                        <!-- Success Panel -->
+                        <div id="success-area" class="hidden animate__animated animate__fadeInUp">
+                            <div class="mt-12 p-8 bg-emerald-50 dark:bg-emerald-500/5 border border-emerald-100 dark:border-emerald-500/20 rounded-[32px] relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 blur-3xl rounded-full translate-x-12 -translate-y-12"></div>
+                                <div class="relative z-10">
+                                    <h4 class="text-emerald-700 dark:text-emerald-400 font-black text-sm uppercase mb-6 flex items-center gap-2">
+                                        <i class="fas fa-rocket"></i> Deployment Successful
+                                    </h4>
+                                    <div class="space-y-4">
+                                        <div class="flex gap-2">
+                                            <input readonly id="final-url" class="flex-1 bg-white dark:bg-slate-950 px-5 py-4 rounded-xl border border-emerald-100 dark:border-emerald-900/50 text-xs font-mono text-slate-600 dark:text-slate-300">
+                                            <button onclick="copyUrl()" class="px-8 py-4 bg-slate-900 dark:bg-brand-500 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:opacity-90 transition-all">Copy URL</button>
+                                        </div>
+                                        <div class="p-6 bg-slate-950 rounded-2xl border border-white/5">
+                                            <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">cURL Request</p>
+                                            <code id="curl-code" class="text-[11px] text-emerald-400/80 font-mono break-all leading-relaxed"></code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Info -->
+            <div class="lg:col-span-4 lg:sticky lg:top-32 animate__animated animate__fadeInRight">
+                <div class="space-y-10">
+                    <div>
+                        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">Documentation</h3>
+                        <div class="space-y-6">
+                            <div class="flex gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center text-brand-500 transition-all group-hover:bg-brand-500 group-hover:text-white group-hover:shadow-lg group-hover:shadow-brand-500/30">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-xs font-black dark:text-white uppercase mb-1">Instant Deployment</h4>
+                                    <p class="text-[11px] text-slate-500 leading-normal">Your API is live the moment you click deploy. No cold starts, no waiting.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center text-emerald-500 transition-all group-hover:bg-emerald-500 group-hover:text-white group-hover:shadow-lg group-hover:shadow-emerald-500/30">
+                                    <i class="fas fa-shield-halved"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-xs font-black dark:text-white uppercase mb-1">CORS Enabled</h4>
+                                    <p class="text-[11px] text-slate-500 leading-normal">Access your mock data from any origin. Seamless integration with React, Vue, or Angular.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 group">
+                                <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center justify-center text-amber-500 transition-all group-hover:bg-amber-500 group-hover:text-white group-hover:shadow-lg group-hover:shadow-amber-500/30">
+                                    <i class="fas fa-infinite"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-xs font-black dark:text-white uppercase mb-1">Persistent Storage</h4>
+                                    <p class="text-[11px] text-slate-500 leading-normal">Our system stores your custom endpoints reliably on our secure file-based database.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-500 rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl shadow-brand-500/20">
+                        <div class="absolute top-0 right-0 opacity-10 -translate-y-4 translate-x-4">
+                            <i class="fas fa-code text-9xl"></i>
+                        </div>
+                        <h4 class="text-xs font-black uppercase tracking-widest mb-4 opacity-80">Pro Tip</h4>
+                        <p class="text-sm font-medium leading-relaxed mb-6">You can return arrays, nested objects, or even binary flags in your custom JSON payloads.</p>
+                        <a href="/documentation" class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest bg-white/20 px-4 py-2 rounded-lg hover:bg-white/30 transition-all underline decoration-white/30 underline-offset-4 decoration-2">
+                            Explore Specs <i class="fas fa-arrow-right text-[8px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+        }
+
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeBtnMobile = document.getElementById('theme-toggle-mobile');
+        const toggleTheme = () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = isDark ? 'fa-sun' : 'fa-moon';
+            if (themeBtn) themeBtn.innerHTML = `<i class="fas ${icon}"></i>`;
+            if (themeBtnMobile) themeBtnMobile.innerHTML = `<i class="fas ${icon}"></i>`;
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        };
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            const icon = 'fa-sun';
+            if (themeBtn) themeBtn.innerHTML = `<i class="fas ${icon}"></i>`;
+            if (themeBtnMobile) themeBtnMobile.innerHTML = `<i class="fas ${icon}"></i>`;
+        }
+
+        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+        if (themeBtnMobile) themeBtnMobile.addEventListener('click', toggleTheme);
+
+
+        // Editor Helpers
+        const jsonEditor = document.getElementById('json-data');
+        const statusLabel = document.getElementById('json-status');
+        
+        jsonEditor.oninput = () => {
+            try {
+                if (jsonEditor.value.trim() === '') {
+                    statusLabel.innerText = 'WAITING...';
+                    statusLabel.className = 'text-[9px] font-black uppercase tracking-widest text-slate-500';
+                    return;
+                }
+                JSON.parse(jsonEditor.value);
+                statusLabel.innerText = 'VALID JSON';
+                statusLabel.className = 'text-[9px] font-black uppercase tracking-widest text-emerald-500';
+            } catch (e) {
+                statusLabel.innerText = 'INVALID JSON';
+                statusLabel.className = 'text-[9px] font-black uppercase tracking-widest text-rose-500';
+            }
+        };
+
+        function loadTemplate(type) {
+            const templates = {
+                users: JSON.stringify({
+                    status: "success",
+                    results: 2,
+                    data: [
+                        { id: 1, name: "Alice Cooper", email: "alice@example.com", verified: true },
+                        { id: 2, name: "Bob Martin", email: "bob@example.com", verified: false }
+                    ]
+                }, null, 2),
+                products: JSON.stringify({
+                    items: [
+                        { id: 101, title: "Wireless Headphones", price: 299, inStock: true },
+                        { id: 102, title: "Smart Watch", price: 199, inStock: true }
+                    ],
+                    currency: "USD"
+                }, null, 2),
+                error: JSON.stringify({
+                    success: false,
+                    error: {
+                        code: 403,
+                        message: "Insufficient permissions to access this resource"
+                    }
+                }, null, 2)
+            };
+            jsonEditor.value = templates[type];
+            jsonEditor.dispatchEvent(new Event('input'));
+        }
+
+        // Deploy Logic
+        const deployBtn = document.getElementById('deploy-btn');
+        const successArea = document.getElementById('success-area');
+        const finalUrlInput = document.getElementById('final-url');
+        const curlDisplay = document.getElementById('curl-code');
+
+        deployBtn.onclick = async () => {
+            const slug = document.getElementById('slug').value.trim();
+            const rawData = jsonEditor.value;
+            
+            if (!slug) return alert('Please enter an endpoint name (slug).');
+            if (!rawData) return alert('Payload cannot be empty.');
+            
+            let data;
+            try {
+                data = JSON.parse(rawData);
+            } catch(e) {
+                return alert('Please fix JSON syntax errors before deploying.');
+            }
+
+            deployBtn.innerText = 'DEPLOYING TO CLOUD...';
+            deployBtn.disabled = true;
+
+            try {
+                const res = await fetch('/api/custom/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ slug, data })
+                });
+                
+                const result = await res.json();
+                
+                if (result.status === 'success') {
+                    const fullUrl = window.location.origin + result.url;
+                    successArea.classList.remove('hidden');
+                    finalUrlInput.value = fullUrl;
+                    curlDisplay.innerText = `curl -X GET "${fullUrl}"`;
+                    deployBtn.innerText = 'DEPLOYED SUCCESSFULLY';
+                    
+                    // Smooth scroll to success area
+                    setTimeout(() => {
+                        successArea.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                } else {
+                    alert(result.message);
+                    deployBtn.innerText = 'Deploy Production Endpoint';
+                    deployBtn.disabled = false;
+                }
+            } catch (err) {
+                alert('Connection failure. Please check your network.');
+                deployBtn.innerText = 'Deploy Production Endpoint';
+                deployBtn.disabled = false;
+            }
+        };
+
+        function copyUrl() {
+            finalUrlInput.select();
+            document.execCommand('copy');
+            alert('API URL copied to clipboard!');
+        }
+
+        // Load default validation
+        jsonEditor.dispatchEvent(new Event('input'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "vivek": {
+    "users": [
+      {
+        "id": 1,
+        "name": "Rudra Upasani",
+        "email": "rudra@example.com",
+        "role": "admin",
+        "isActive": true
+      },
+      {
+        "id": 2,
+        "name": "Vivek Upasani",
+        "email": "vivek@example.com",
+        "role": "user",
+        "isActive": true
+      },
+      {
+        "id": 3,
+        "name": "Amit Patel",
+        "email": "amit@example.com",
+        "role": "user",
+        "isActive": false
+      }
+    ]
+  },
+  "rudra": {
+    "users": [
+      {
+        "id": 1,
+        "name": "Rudra Upasani",
+        "email": "rudra@example.com",
+        "role": "admin",
+        "isActive": true
+      },
+      {
+        "id": 2,
+        "name": "Vivek Upasani",
+        "email": "vivek@example.com",
+        "role": "user",
+        "isActive": true
+      },
+      {
+        "id": 3,
+        "name": "Amit Patel",
+        "email": "amit@example.com",
+        "role": "user",
+        "isActive": false
+      }
+    ]
+  }
+}

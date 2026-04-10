@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Endpoint Not Found | NexusData</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { brand: { 500: '#3b66f7' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 flex items-center justify-center min-h-screen p-4">
+    <div class="text-center max-w-lg animate__animated animate__fadeInUp">
+        <div class="mb-8">
+            <span class="text-9xl font-black text-slate-200">404</span>
+        </div>
+        <h1 class="text-3xl font-bold text-slate-900 mb-4">You've reached a dead end.</h1>
+        <p class="text-slate-600 mb-10 leading-relaxed">
+            The data endpoint or page you requested does not exist. Our systems couldn't find any JSON here.
+        </p>
+        <a href="/" class="inline-flex items-center justify-center bg-slate-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-slate-800 transition-all shadow-xl shadow-slate-900/10">
+            Back to Safety
+        </a>
+    </div>
+</body>
+</html>

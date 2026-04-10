@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About NovaAPI | Empowering Developers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { brand: { 50: '#f5f7ff', 500: '#3b66f7', 600: '#355cde' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dark body { background: #0f172a; color: #f1f5f9; }
+        .dark .bg-white { background-color: #0f172a !important; }
+        .dark .bg-slate-50 { background-color: #1e293b !important; }
+        .dark .border-slate-100 { border-color: rgba(255,255,255,0.05) !important; }
+        .dark .text-slate-900 { color: #f8fafc !important; }
+        .dark .text-slate-800 { color: #f1f5f9 !important; }
+        .dark .text-slate-600 { color: #cbd5e1 !important; }
+        .dark nav { background: rgba(15, 23, 42, 0.8) !important; border-color: rgba(255,255,255,0.05); }
+        .dark .shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.5) !important; }
+        .dark .bg-white\/80 { background: rgba(15, 23, 42, 0.8) !important; }
+
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        #mobile-menu.active {
+            max-height: 400px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 antialiased">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-brand-500 rounded-2xl flex items-center justify-center text-white text-xl font-black shadow-lg shadow-brand-500/20 transition-transform group-hover:rotate-12">
+                        <i class="fas fa-database text-xs"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter text-slate-900">Nova<span class="text-brand-500">API</span></span>
+                </a>
+                <div class="hidden md:flex items-center gap-8 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
+                    <a href="/documentation" class="hover:text-brand-500 transition-colors">Documentation</a>
+                    <a href="/create" class="hover:text-brand-500 transition-colors">Create API</a>
+                    <a href="/about" class="hover:text-brand-500 transition-colors">About Us</a>
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="w-10 h-10 rounded-xl bg-slate-50 text-slate-500 flex items-center justify-center hover:bg-brand-50 hover:text-brand-500 transition-all ml-4">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-4 md:hidden">
+                    <button id="theme-toggle-mobile" class="w-10 h-10 rounded-xl bg-slate-50 text-slate-500 flex items-center justify-center">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-500 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-100 shadow-lg animate__animated animate__fadeInDown animate__faster">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="/documentation" class="block px-4 py-4 text-xs font-black uppercase tracking-widest text-slate-600 hover:bg-brand-50 hover:text-brand-500 rounded-2xl transition-all">Documentation</a>
+                <a href="/create" class="block px-4 py-4 text-xs font-black uppercase tracking-widest text-slate-600 hover:bg-brand-50 hover:text-brand-500 rounded-2xl transition-all">Create API</a>
+                <a href="/about" class="block px-4 py-4 text-xs font-black uppercase tracking-widest text-slate-600 hover:bg-brand-50 hover:text-brand-500 rounded-2xl transition-all">About Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 py-20 text-center animate__animated animate__fadeIn">
+        <h1 class="text-5xl font-extrabold text-slate-900 mb-8">About NovaAPI</h1>
+        <p class="text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-12">
+            We believe development should be fast, painless, and focused on the user. NovaAPI was built to bridge the gap between frontend imagination and backend reality.
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Our Mission</h2>
+                <p class="text-slate-600 leading-relaxed italic">
+                    "To democratize data simulation by providing high-fidelity, instant-access mock environments for developers worldwide."
+                </p>
+            </div>
+            <div class="bg-brand-500 p-8 rounded-2xl shadow-lg border border-brand-600 text-white">
+                <h2 class="text-2xl font-bold mb-4">The Vision</h2>
+                <p class="opacity-90 leading-relaxed">
+                    Moving beyond mock data, we are building a playground where complex data interactions can be modeled in seconds, from simple lists to complex relational graphs.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-24">
+            <h2 class="text-3xl font-bold text-slate-900 mb-12">Who's behind this?</h2>
+            <div class="flex flex-col items-center">
+                <div class="w-24 h-24 rounded-full bg-brand-50 border-4 border-white shadow-xl mb-6 overflow-hidden flex items-center justify-center text-4xl text-brand-500">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">Rudra Upasani</h3>
+                <p class="text-brand-600 font-medium mb-4">Founder & Lead Engineer</p>
+                <div class="flex gap-4">
+                    <a href="https://linkedin.com/in/rudraupasani" class="text-slate-400 hover:text-[#0077b5] transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    <a href="mailto:rudraupasani@gmail.com" class="text-slate-400 hover:text-brand-500 transition-colors"><i class="fas fa-envelope text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-12 border-t border-slate-200 mt-20 text-center">
+        <p class="text-slate-500 text-xs">© 2025 NovaAPI. Built with passion for the developer community.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeBtnMobile = document.getElementById('theme-toggle-mobile');
+        const toggleTheme = () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = isDark ? 'fa-sun' : 'fa-moon';
+            if (themeBtn) themeBtn.innerHTML = `<i class="fas ${icon}"></i>`;
+            if (themeBtnMobile) themeBtnMobile.innerHTML = `<i class="fas ${icon}"></i>`;
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        };
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            const icon = 'fa-sun';
+            if (themeBtn) themeBtn.innerHTML = `<i class="fas ${icon}"></i>`;
+            if (themeBtnMobile) themeBtnMobile.innerHTML = `<i class="fas ${icon}"></i>`;
+        }
+
+        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+        if (themeBtnMobile) themeBtnMobile.addEventListener('click', toggleTheme);
+
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>
