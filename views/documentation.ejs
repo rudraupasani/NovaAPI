@@ -162,11 +162,11 @@
                         <div class="code-block p-6 shadow-2xl bg-[#0b0f1a] border border-slate-800">
                              <div class="flex items-center justify-between mb-2">
                              <span class="text-emerald-400 font-black uppercase tracking-widest text-[10px]">Base API Gateway</span>
-                             <button onclick="copyToClipboard('https://nexusdata.onrender.com/api')" class="copy-btn text-slate-500 hover:text-white transition-all text-xs flex items-center gap-1">
+                             <button onclick="copyToClipboard('https://novaapi-rudra.vercel.app/api')" class="copy-btn text-slate-500 hover:text-white transition-all text-xs flex items-center gap-1">
                                      <i class="far fa-copy"></i>
                              </button>
                              </div>
-                             <code class="text-lg md:text-lg font-mono text-emerald-400 font-bold block overflow-x-auto whitespace-pre pb-2">https://nexusdata.onrender.com/api</code>
+                             <code class="text-lg md:text-lg font-mono text-emerald-400 font-bold block overflow-x-auto whitespace-pre pb-2">https://novaapi-rudra.vercel.app/api</code>
                         </div>
                     </div>
                 </section>
@@ -175,7 +175,7 @@
                 <section id="advanced" class="pt-12 border-t border-slate-100 animate__animated animate__fadeIn">
                     <h2 class="text-3xl font-bold text-slate-900 mb-8 tracking-tight">Advanced Querying</h2>
                     <p class="text-slate-600 mb-8 leading-relaxed">
-                        NexusData supports powerful query parameters to help you simulate complex application logic directly from the URL.
+                        NovaAPI supports powerful query parameters to help you simulate complex application logic directly from the URL.
                     </p>
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
@@ -200,7 +200,7 @@
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">Example: Delayed & Limited Query</span>
                         </div>
-                        <code class="text-xs md:text-sm font-mono text-emerald-400 block whitespace-pre">https://nexusdata.onrender.com/api/products?limit=3&delay=2000</code>
+                        <code class="text-xs md:text-sm font-mono text-emerald-400 block whitespace-pre">https://novaapi-rudra.vercel.app/api/products?limit=3&delay=2000</code>
                     </div>
                 </section>
 
@@ -208,7 +208,7 @@
                 <section id="frameworks" class="pt-12 border-t border-slate-100">
                     <div class="mb-12">
                         <h2 class="text-3xl font-bold text-slate-900 mb-4">Implementation Guide</h2>
-                        <p class="text-slate-600">Choose your preferred environment to see how to fetch data from NexusData.</p>
+                        <p class="text-slate-600">Choose your preferred environment to see how to fetch data from NovaAPI.</p>
                     </div>
 
                     <div class="space-y-8">
@@ -217,14 +217,14 @@
                             <div class="code-block overflow-hidden">
                                 <div class="flex items-center justify-between px-6 py-3 bg-gray-800/50 border-b border-gray-700">
                                     <span class="text-xs font-bold text-blue-400 tracking-widest uppercase">React / Next.js (Axios)</span>
-                                    <button onclick="copyToClipboard(`import axios from 'axios';\n\nconst loadData = async () => {\n  const res = await axios.get('https://nexusdata.onrender.com/api/users');\n  console.log(res.data);\n};`)" class="copy-btn text-slate-400 hover:text-white transition-all text-sm flex items-center gap-1">
+                                    <button onclick="copyToClipboard(`import axios from 'axios';\n\nconst loadData = async () => {\n  const res = await axios.get('https://novaapi-rudra.vercel.app/api/users');\n  console.log(res.data);\n};`)" class="copy-btn text-slate-400 hover:text-white transition-all text-sm flex items-center gap-1">
                                         <i class="far fa-copy"></i>
                                     </button>
                                 </div>
                                 <div class="p-6">
                                 <pre class="text-xs md:text-sm font-mono overflow-x-auto"><code><span class="keyword">import</span> axios <span class="keyword">from</span> <span class="string">'axios'</span>;
 <br><span class="keyword">const</span> loadData = <span class="keyword">async</span> () => {
-  <span class="keyword">const</span> res = <span class="keyword">await</span> axios.get(<span class="string">'https://nexusdata.onrender.com/api/users'</span>);
+  <span class="keyword">const</span> res = <span class="keyword">await</span> axios.get(<span class="string">'https://novaapi-rudra.vercel.app/api/users'</span>);
   <span class="function">console.log</span>(res.data);
 };</code></pre>
                                 </div>
@@ -250,7 +250,7 @@
                              <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-emerald-400 uppercase">GET /api/users</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/users')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/users')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/users'</span>)
   .<span class="function">then</span>(res => res.json())
@@ -260,7 +260,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-brand-400 uppercase">POST /api/users/create</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/users/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    name: 'John Doe',\n    email: 'john@example.com',\n    city: 'Mumbai'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/users/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    name: 'John Doe',\n    email: 'john@example.com',\n    city: 'Mumbai'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/users/create'</span>, {
   method: <span class="string">'POST'</span>,
@@ -285,7 +285,7 @@
                              <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-emerald-400 uppercase">GET /api/products</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/products')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/products')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/products'</span>)
   .<span class="function">then</span>(res => res.json())
@@ -295,7 +295,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-brand-400 uppercase">POST /api/products/create</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/products/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    name: 'Crystal Mug',\n    price: 12.99,\n    description: 'A shiny mug',\n    image: 'https://...'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/products/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    name: 'Crystal Mug',\n    price: 12.99,\n    description: 'A shiny mug',\n    image: 'https://...'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/products/create'</span>, {
   method: <span class="string">'POST'</span>,
@@ -321,7 +321,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-emerald-400 uppercase">GET /api/orders</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/orders')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/orders')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/orders'</span>)
   .<span class="function">then</span>(res => res.json())
@@ -331,7 +331,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-brand-400 uppercase">POST /api/orders/create</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/orders/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    user_id: 42,\n    product_id: 101,\n    quantity: 2,\n    status: 'Pending'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/orders/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    user_id: 42,\n    product_id: 101,\n    quantity: 2,\n    status: 'Pending'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/orders/create'</span>, {
   method: <span class="string">'POST'</span>,
@@ -357,7 +357,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-emerald-400 uppercase">GET /api/posts</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/posts')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/posts')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/posts'</span>)
   .<span class="function">then</span>(res => res.json())
@@ -367,7 +367,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-brand-400 uppercase">POST /api/posts/create</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/posts/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    user_id: 5,\n    title: 'AI Trends',\n    content: '...'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/posts/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    user_id: 5,\n    title: 'AI Trends',\n    content: '...'\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/posts/create'</span>, {
   method: <span class="string">'POST'</span>,
@@ -392,7 +392,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-emerald-400 uppercase">GET /api/todos</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/todos')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/todos')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/todos'</span>)
   .<span class="function">then</span>(res => res.json())
@@ -402,7 +402,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-brand-400 uppercase">POST /api/todos/create</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/todos/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    user_id: 5,\n    title: 'Finish reading',\n    completed: false\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/todos/create', {\n  method: 'POST',\n  body: JSON.stringify({\n    user_id: 5,\n    title: 'Finish reading',\n    completed: false\n  })\n})`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/todos/create'</span>, {
   method: <span class="string">'POST'</span>,
@@ -428,7 +428,7 @@
                             <div class="code-block flex flex-col">
                                 <div class="flex items-center justify-between px-4 py-2 bg-gray-800/50 border-b border-gray-700 rounded-t-xl">
                                     <span class="text-[10px] font-bold text-emerald-400 uppercase">GET /api/images</span>
-                                    <button onclick="copyToClipboard(`fetch('https://nexusdata.onrender.com/api/images')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
+                                    <button onclick="copyToClipboard(`fetch('https://novaapi-rudra.vercel.app/api/images')\n  .then(res => res.json())\n  .then(data => console.log(data));`)" class="copy-btn text-slate-400 hover:text-white text-xs"><i class="far fa-copy"></i></button>
                                 </div>
                                 <div class="p-4"><pre class="text-xs"><code><span class="function">fetch</span>(<span class="string">'/api/images'</span>)
   .<span class="function">then</span>(res => res.json())

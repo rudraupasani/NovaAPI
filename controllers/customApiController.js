@@ -15,7 +15,17 @@ exports.createCustomApi = (req, res) => {
     }
 
     try {
-        const customApis = JSON.parse(fs.readFileSync(storagePath, 'utf8'));
+        let customApis = {};
+        const fileContent = fs.readFileSync(storagePath, 'utf8');
+        
+        if (fileContent.trim()) {
+            try {
+                customApis = JSON.parse(fileContent);
+            } catch (e) {
+                console.warn('Corruption detected in custom_apis.json, resetting to empty.');
+                customApis = {};
+            }
+        }
         
         if (customApis[slug]) {
             return res.status(400).json({ status: 'error', message: 'API slug already exists.' });
@@ -39,7 +49,14 @@ exports.createCustomApi = (req, res) => {
         });
     } catch (err) {
         console.error('Error creating custom API:', err);
-        res.status(500).json({ status: 'error', message: 'Internal server error.' });
+        const isVercel = process.env.VERCEL || process.env.NOW_REGION;
+        let message = 'Internal server error.';
+        if (isVercel) {
+            message = 'Deployment Error: Vercel uses a read-only filesystem. Persistent file writes are not supported. Use a database for production custom APIs.';
+        } else if (err.code === 'EACCES') {
+            message = 'Permission denied writing to data file.';
+        }
+        res.status(500).json({ status: 'error', message, detail: err.message });
     }
 };
 
@@ -47,7 +64,18 @@ exports.getCustomApi = (req, res) => {
     const { slug } = req.params;
 
     try {
-        const customApis = JSON.parse(fs.readFileSync(storagePath, 'utf8'));
+        const fileContent = fs.readFileSync(storagePath, 'utf8');
+        let customApis = {};
+        
+        if (fileContent.trim()) {
+            try {
+                customApis = JSON.parse(fileContent);
+            } catch (e) {
+                console.warn('Corruption detected in custom_apis.json during read.');
+                customApis = {};
+            }
+        }
+        
         const data = customApis[slug];
 
         if (!data) {

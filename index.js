@@ -70,7 +70,7 @@ app.get("/about", (req, res) => {
 // Keep-alive job (runs every 12 minutes)
 cron.schedule("*/12 * * * *", async () => {
   try {
-    const url = `https://jsonbazaar.onrender.com/api/users`;
+    const url = `https://novaapi-rudra.vercel.app/api/users`;
     https.get(url, (res) => {
       console.log(`[CRON] Pinged ${url} to keep server alive`);
     }).on('error', (err) => {
@@ -83,7 +83,7 @@ cron.schedule("*/12 * * * *", async () => {
 
 cron.schedule("*/6 * * * *", async () => {
   try {
-    const url = `https://jsonbazaar.onrender.com/api/users/1`;
+    const url = `https://novaapi-rudra.vercel.app/api/users/1`;
     https.get(url, (res) => {
       console.log(`[CRON] Pinged ${url} to keep server alive`);
     }).on('error', (err) => {
